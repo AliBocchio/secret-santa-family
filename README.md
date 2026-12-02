@@ -40,4 +40,4 @@ una persona (o vuoi evitare certe coppie, vedi `ESCLUSIONI`), modifica `tools/ge
 ## Personalizzare
 
 - Testo del biglietto: funzione `cardHTML` in `app.js`
-- Colori e font: variabili in cima a `style.css`
+- Colori e font: variabili in cima a `style.css`. I font (Manrope e Roboto Slab) sono inclusi nella cartella `fonts/`, con le loro licenze, quindi il sito non dipende da Google Fonts.

@@ -1,3 +1,7 @@
+/* Font inclusi nel sito (nessuna dipendenza da Google): Manrope per il testo, Roboto Slab per i titoli. Licenze in fonts/ */
+@font-face{font-family:'Manrope'; src:url('fonts/Manrope-Variable.ttf') format('truetype'); font-weight:200 800; font-style:normal; font-display:swap}
+@font-face{font-family:'Roboto Slab'; src:url('fonts/RobotoSlab-Variable.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap}
+
 :root{
   --wine-950:#1d0508; --wine-900:#2b070b; --wine-800:#3a0c10; --wine-700:#4f1117; --wine-600:#6a1820; --wine-500:#8d1620;
   --gold-300:#f1dca0; --gold-400:#e8c777; --gold-500:#c9a24f; --gold-700:#8a6a2c;
