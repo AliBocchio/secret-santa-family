@@ -22,7 +22,11 @@ GitHub → Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
 ```bash
 node tools/genera.mjs          # rifiuta di sovrascrivere un'estrazione già esistente
 node tools/genera.mjs --force  # rigenera: TUTTI i codici già inviati smettono di funzionare
+node tools/genera.mjs --force --riusa-codici  # nuova estrazione, stessi codici (serve PRIVATO/codici.txt)
 ```
+
+Divieti: in `tools/genera.mjs`, `VIETATI` impedisce che una persona peschi un'altra (a senso unico, es. Alice → Andrea)
+ed `ESCLUSIONI` impedisce che due persone si pescano a vicenda (es. marito e moglie).
 
 I codici finiscono in `PRIVATO/codici.txt` (ignorato da git, **non pubblicarlo**). Se aggiungi o togli
 una persona (o vuoi evitare certe coppie, vedi `ESCLUSIONI`), modifica `tools/genera.mjs` e rigenera.

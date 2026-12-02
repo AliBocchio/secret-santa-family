@@ -2,14 +2,16 @@
 // Genera l'estrazione del Secret Santa.
 //
 //   node tools/genera.mjs            -> crea data.js (cifrato) e PRIVATO/codici.txt
-//   node tools/genera.mjs --force    -> rigenera tutto (i codici già inviati NON valgono più!)
+//   node tools/genera.mjs --force    -> rigenera l'estrazione E i codici (quelli già inviati NON valgono più!)
+//   node tools/genera.mjs --force --riusa-codici
+//                                    -> rigenera solo l'estrazione, mantenendo i codici di PRIVATO/codici.txt
 //
 // Nel sito pubblicato NON c'è nessun abbinamento in chiaro: per ogni persona c'è
 // solo un "bigliettino" cifrato (PBKDF2 + AES-GCM) che si apre soltanto con il
 // suo codice personale. PRIVATO/ è in .gitignore: non va mai pubblicato.
 
 import { randomInt, randomBytes, pbkdf2Sync, createCipheriv, createDecipheriv } from 'node:crypto';
-import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { writeFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,6 +26,9 @@ const PARTECIPANTI = [
 // Coppie che NON devono pescarsi a vicenda (es. marito e moglie). Vuoto = nessun vincolo.
 // Esempio: [['Nonno Peppino', 'Nonna Adele'], ['Roberto', 'Silvia']]
 const ESCLUSIONI = [];
+
+// Divieti a senso unico: [chi pesca, chi NON può pescare]. Qui: Alice non può pescare Andrea.
+const VIETATI = [['Alice', 'Andrea']];
 
 const PAROLE = [
   'RENNA', 'ALBERO', 'ADDOBBI', 'FIOCCO', 'STELLA', 'PANETTONE', 'BABBO', 'CAMINO',
@@ -48,15 +53,23 @@ function estrai() {
     for (let i = n - 1; i > 0; i--) { const j = randomInt(0, i); [ordine[i], ordine[j]] = [ordine[j], ordine[i]]; }
     const a = {};
     ordine.forEach((p, k) => { a[PARTECIPANTI[p]] = PARTECIPANTI[ordine[(k + 1) % n]]; });
-    const vietato = ESCLUSIONI.some(([x, y]) => a[x] === y || a[y] === x);
+    const vietato = ESCLUSIONI.some(([x, y]) => a[x] === y || a[y] === x) || VIETATI.some(([x, y]) => a[x] === y);
     if (!vietato) return a;
   }
   throw new Error('Impossibile rispettare le esclusioni indicate.');
 }
 
 const abbinamenti = estrai();
-const scelte = shuffle([...PAROLE]).slice(0, n);
-const codici = Object.fromEntries(PARTECIPANTI.map((p, i) => [p, scelte[i]]));
+let codici;
+if (process.argv.includes('--riusa-codici')) {
+  const f = join(ROOT, 'PRIVATO', 'codici.txt');
+  if (!existsSync(f)) throw new Error('PRIVATO/codici.txt non trovato: impossibile riusare i codici');
+  codici = Object.fromEntries(readFileSync(f, 'utf8').split('\n').slice(2).filter(Boolean).map((l) => [l.slice(0, 16).trim(), l.slice(16).trim()]));
+  for (const p of PARTECIPANTI) if (!codici[p]) throw new Error('codice mancante per ' + p);
+} else {
+  const scelte = shuffle([...PAROLE]).slice(0, n);
+  codici = Object.fromEntries(PARTECIPANTI.map((p, i) => [p, scelte[i]]));
+}
 if (new Set(Object.values(codici)).size !== n) throw new Error('codici duplicati');
 
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -84,6 +97,7 @@ const visti = new Set();
 for (const p of people) {
   const to = apri(codici[p.name], p);
   if (to === p.name) throw new Error('verifica fallita: qualcuno pesca sé stesso');
+  if (VIETATI.some(([x, y]) => p.name === x && to === y)) throw new Error('verifica fallita: divieto violato');
   if (!PARTECIPANTI.includes(to)) throw new Error('verifica fallita: destinatario sconosciuto');
   visti.add(to);
   const altro = people.find((q) => q.name !== p.name);
