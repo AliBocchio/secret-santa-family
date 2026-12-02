@@ -25,6 +25,12 @@ node tools/genera.mjs --force  # rigenera: TUTTI i codici già inviati smettono 
 node tools/genera.mjs --force --riusa-codici  # nuova estrazione, stessi codici (serve PRIVATO/codici.txt)
 ```
 
+Cambiare il codice di una sola persona (senza toccare l'estrazione):
+
+```bash
+node tools/cambia-codice.mjs "Nonna Adele" ALBERO
+```
+
 Divieti: in `tools/genera.mjs`, `VIETATI` impedisce che una persona peschi un'altra (a senso unico, es. Alice → Andrea)
 ed `ESCLUSIONI` impedisce che due persone si pescano a vicenda (es. marito e moglie).
 

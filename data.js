@@ -49,9 +49,9 @@ window.SS_DATA = {
   {
    "id": "p6",
    "name": "Nonna Adele",
-   "salt": "8ZyCZZwS1k5e5HR7lwftvw==",
-   "iv": "5aowuBYUGviuQumi",
-   "ct": "X1gGKcEnU5BqlnxWw12/OTlKi8n6z4sTsIjCtUvgUD6pzVrZyE6pA/Y0ppD0vrmCfZWGZJA2V/0HXVLqGZyUuuT/rsJagvlOarO3O4bicRE="
+   "salt": "jPHr8xU4V+Bf4/hZUTkk+w==",
+   "iv": "rIXeHNfjeS8BZXqZ",
+   "ct": "MMpZFN11tdpH0erktiWzMQ1fNhY5TtGvRcmv5oiyifDn2eXzDOaS0JsMCTIBudoKxB+GhNORW9ARl3M4baOZmpide+OjDTbtgKlj+GtgeCE="
   },
   {
    "id": "p7",
@@ -91,9 +91,9 @@ window.SS_DATA = {
   {
    "id": "p12",
    "name": "Zio Gigi",
-   "salt": "K7QKWdM1ezRWs9hlLgy17A==",
-   "iv": "Fpi7n6frcUCEm/PL",
-   "ct": "gIQQ6LrGTWO3ZSO0El4IH82QC2IEnFzwbqzlSAu3kds4LuXwrnozrU3AUcilmDbrl8H9rQIsu5+ht8X8Cl7cRR0PAFHjOeNftz5f/erNEKA="
+   "salt": "Eu6t7zrToCd8JYuqGPjkGQ==",
+   "iv": "e5bsXFXJqOId1KyU",
+   "ct": "ac5UuJDSl5XQC2cYoxOi4Mpvmy9DKezTZAaI8+eG4pTp3ZUTVwAjp4PQZQU5c+NdmceYDbqYnhMrGXj6dEvMTgsfEVeQZBTJwaGTUm6NDvA="
   }
  ]
 };
