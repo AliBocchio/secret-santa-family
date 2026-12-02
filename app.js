@@ -212,22 +212,4 @@
     await a.finished.catch(() => {});
     close.classList.add('show'); close.focus({ preventScroll: true });
   }
-
-  /* ───────────── Neve ───────────── */
-  (function snow() {
-    const c = $('#snow'); if (!c || reduceMotion()) return;
-    const ctx = c.getContext('2d'); let W, H, dpr, flakes;
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    size(); addEventListener('resize', size);
-    flakes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2.4, s: .25 + Math.random() * .7, p: Math.random() * 6.28 }));
-    (function tick(t) {
-      ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,248,235,.75)';
-      for (const f of flakes) {
-        f.y += f.s * .0007 * 16 * (f.r / 2) ; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
-        const x = f.x * W + Math.sin(t / 1800 + f.p) * 14; ctx.globalAlpha = .25 + f.r / 5;
-        ctx.beginPath(); ctx.arc(x, f.y * H, f.r, 0, 6.283); ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    })(0);
-  })();
 })();
