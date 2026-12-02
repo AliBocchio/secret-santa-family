@@ -10,15 +10,17 @@
   --serif:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%; background-color:#1d0508; min-height:100%}
 body{
-  margin:0; min-height:100vh; min-height:100svh; color:var(--cream); font-family:var(--serif);
-  background:radial-gradient(ellipse at 50% -10%, #6a1820 0%, #3a0c10 48%, #1d0508 100%) fixed;
+  margin:0; min-height:100vh; min-height:100lvh; color:var(--cream); font-family:var(--serif);
   -webkit-font-smoothing:antialiased;
 }
+/* sfondo a tutto schermo, anche dietro le barre di Safari (il gradiente "fixed" su iOS non funziona) */
+body::before{content:""; position:fixed; left:0; right:0; top:0; bottom:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at 50% -10%, #6a1820 0%, #3a0c10 48%, #1d0508 100%)}
 #snow{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
 
-.page{position:relative; z-index:1; min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+.page{position:relative; z-index:1; min-height:100vh; min-height:100lvh; display:flex; flex-direction:column; justify-content:center;
   align-items:center; gap:28px; padding:max(28px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
 
 .hero{text-align:center}
