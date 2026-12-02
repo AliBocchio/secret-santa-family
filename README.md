@@ -1,0 +1,33 @@
+# 🎅 Secret Santa Famiglia
+
+Mini sito statico per l'estrazione del Secret Santa di famiglia.
+
+1. Scegli il tuo nome
+2. Inserisci il tuo codice personale (una parola di Natale)
+3. Scopri a chi fai il regalo: una busta con ceralacca si apre e mostra il biglietto
+
+## Come funziona (e perché non si può sbirciare)
+
+L'estrazione è fatta **una volta sola** da `tools/genera.mjs`. Nel sito pubblicato (`data.js`) non c'è
+nessun abbinamento in chiaro: per ogni persona c'è solo un biglietto **cifrato** (PBKDF2 + AES-GCM)
+che si apre soltanto con il suo codice. Con il codice sbagliato il pulsante resta bloccato.
+L'estrazione è un ciclo unico: nessuno pesca sé stesso e nessuno pesca chi lo ha pescato.
+
+## Pubblicare
+
+GitHub → Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
+
+## Rigenerare l'estrazione
+
+```bash
+node tools/genera.mjs          # rifiuta di sovrascrivere un'estrazione già esistente
+node tools/genera.mjs --force  # rigenera: TUTTI i codici già inviati smettono di funzionare
+```
+
+I codici finiscono in `PRIVATO/codici.txt` (ignorato da git, **non pubblicarlo**). Se aggiungi o togli
+una persona (o vuoi evitare certe coppie, vedi `ESCLUSIONI`), modifica `tools/genera.mjs` e rigenera.
+
+## Personalizzare
+
+- Testo del biglietto: funzione `cardHTML` in `app.js`
+- Colori e font: variabili in cima a `style.css`
