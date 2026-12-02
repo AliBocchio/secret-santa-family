@@ -76,7 +76,7 @@
       <path d="${blobPath(r)}" fill="none" stroke="#ff8a8f" stroke-opacity=".28" stroke-width="1" transform="translate(-.8 -.8)"/>
       <circle r="${r * .68}" fill="none" stroke="#4a050c" stroke-opacity=".55" stroke-width="1.6"/>
       <circle r="${r * .68}" fill="none" stroke="#ff9aa0" stroke-opacity=".25" stroke-width=".8" transform="translate(.7 .7)"/>
-      <g font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="${r * .74}" text-anchor="middle" letter-spacing="1">
+      <g font-family="Nunito, system-ui, Arial, sans-serif" font-weight="700" font-size="${r * .74}" text-anchor="middle" letter-spacing="1">
         <text y="${r * .27}" x="1" fill="#ff8f95" opacity=".35">SS</text>
         <text y="${r * .27}" x="-.6" fill="#4a050c" opacity=".85">SS</text>
       </g>
@@ -97,7 +97,7 @@
   const starSVG = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.4 7.2 7.6.2-6.1 4.5 2.3 7.3L12 16.3 5.8 20.7l2.3-7.3L2 8.9l7.6-.2z" fill="currentColor"/></svg>';
   const cardHTML = (to, giver) => {
     const words = String(to).trim().split(/\s+/), longest = Math.max(...words.map((w) => w.length));
-    const ns = longest <= 5 ? 21 : longest <= 7 ? 19 : longest <= 8 ? 17 : 15;
+    const ns = longest <= 5 ? 19 : longest <= 7 ? 16 : longest <= 8 ? 14.5 : 12.5;
     const nm = words.length > 1 ? esc(words[0]) + '<br>' + esc(words.slice(1).join(' ')) : esc(to);
     return `<div class="card"><div class="card-in">${starSVG}
       <div class="to" style="--ns:${ns}cqw">${nm}</div><div class="rule"></div>
@@ -174,7 +174,7 @@
     close.addEventListener('click', finish);
     addEventListener('keydown', function esc_(e) { if (e.key === 'Escape' && close.classList.contains('show')) { removeEventListener('keydown', esc_); finish(); } });
 
-    try { await Promise.race([Promise.all([document.fonts.load('400 1em "Pinyon Script"'), document.fonts.load('700 1em "Cormorant Garamond"')]), wait(1500)]); } catch (e) {}
+    try { await Promise.race([Promise.all([document.fonts.load('800 1em "Nunito"'), document.fonts.load('700 1em "Nunito"')]), wait(1500)]); } catch (e) {}
 
     if (reduceMotion()) {
       env.style.display = 'none'; fcard.style.opacity = 1; scene.classList.add('on'); close.classList.add('show'); close.focus(); return;
