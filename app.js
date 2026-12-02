@@ -76,7 +76,7 @@
       <path d="${blobPath(r)}" fill="none" stroke="#ff8a8f" stroke-opacity=".28" stroke-width="1" transform="translate(-.8 -.8)"/>
       <circle r="${r * .68}" fill="none" stroke="#4a050c" stroke-opacity=".55" stroke-width="1.6"/>
       <circle r="${r * .68}" fill="none" stroke="#ff9aa0" stroke-opacity=".25" stroke-width=".8" transform="translate(.7 .7)"/>
-      <g font-family="Nunito, system-ui, Arial, sans-serif" font-weight="700" font-size="${r * .74}" text-anchor="middle" letter-spacing="1">
+      <g font-family="Roboto Slab, Georgia, serif" font-weight="700" font-size="${r * .74}" text-anchor="middle" letter-spacing="1">
         <text y="${r * .27}" x="1" fill="#ff8f95" opacity=".35">SS</text>
         <text y="${r * .27}" x="-.6" fill="#4a050c" opacity=".85">SS</text>
       </g>
@@ -97,7 +97,7 @@
   const starSVG = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.4 7.2 7.6.2-6.1 4.5 2.3 7.3L12 16.3 5.8 20.7l2.3-7.3L2 8.9l7.6-.2z" fill="currentColor"/></svg>';
   const cardHTML = (to, giver) => {
     const words = String(to).trim().split(/\s+/), longest = Math.max(...words.map((w) => w.length));
-    const ns = longest <= 5 ? 19 : longest <= 7 ? 16 : longest <= 8 ? 14.5 : 12.5;
+    const ns = longest <= 5 ? 17 : longest <= 7 ? 14 : longest <= 8 ? 12.5 : 11;
     const nm = words.length > 1 ? esc(words[0]) + '<br>' + esc(words.slice(1).join(' ')) : esc(to);
     return `<div class="card"><div class="card-in">${starSVG}
       <div class="to" style="--ns:${ns}cqw">${nm}</div><div class="rule"></div>
@@ -174,7 +174,7 @@
     close.addEventListener('click', finish);
     addEventListener('keydown', function esc_(e) { if (e.key === 'Escape' && close.classList.contains('show')) { removeEventListener('keydown', esc_); finish(); } });
 
-    try { await Promise.race([Promise.all([document.fonts.load('800 1em "Nunito"'), document.fonts.load('700 1em "Nunito"')]), wait(1500)]); } catch (e) {}
+    try { await Promise.race([Promise.all([document.fonts.load('800 1em "Roboto Slab"'), document.fonts.load('700 1em "Manrope"')]), wait(1500)]); } catch (e) {}
 
     if (reduceMotion()) {
       env.style.display = 'none'; fcard.style.opacity = 1; scene.classList.add('on'); close.classList.add('show'); close.focus(); return;
@@ -212,4 +212,22 @@
     await a.finished.catch(() => {});
     close.classList.add('show'); close.focus({ preventScroll: true });
   }
+
+  /* ───────────── Neve ───────────── */
+  (function snow() {
+    const c = $('#snow'); if (!c || reduceMotion()) return;
+    const ctx = c.getContext('2d'); let W, H, dpr, flakes;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener('resize', size);
+    flakes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2.4, s: .25 + Math.random() * .7, p: Math.random() * 6.28 }));
+    (function tick(t) {
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,248,235,.75)';
+      for (const f of flakes) {
+        f.y += f.s * .0007 * 16 * (f.r / 2) ; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+        const x = f.x * W + Math.sin(t / 1800 + f.p) * 14; ctx.globalAlpha = .25 + f.r / 5;
+        ctx.beginPath(); ctx.arc(x, f.y * H, f.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })(0);
+  })();
 })();
