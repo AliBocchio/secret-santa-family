@@ -19,7 +19,7 @@ const ROOT = process.env.SS_OUT_DIR || join(dirname(fileURLToPath(import.meta.ur
 const ITER = 150000;
 
 const PARTECIPANTI = [
-  'Alice', 'Pietro', 'Chiara', 'Lucia', 'Andrea', 'Nonno Peppino', 'Nonna Adele',
+  'Alice', 'Pietro', 'Chiara', 'Lucia', 'Nonno Peppino', 'Nonna Adele',
   'Cristina', 'Diego', 'Lucilla', 'Roberto', 'Silvia', 'Zio Gigi',
 ];
 
@@ -27,8 +27,8 @@ const PARTECIPANTI = [
 // Esempio: [['Nonno Peppino', 'Nonna Adele'], ['Roberto', 'Silvia']]
 const ESCLUSIONI = [];
 
-// Divieti a senso unico: [chi pesca, chi NON può pescare]. Qui: Alice non può pescare Andrea.
-const VIETATI = [['Alice', 'Andrea']];
+// Divieti a senso unico: [chi pesca, chi NON può pescare]. Esempio: [['Alice', 'Andrea']]
+const VIETATI = [];
 
 const PAROLE = [
   'RENNA', 'ALBERO', 'ADDOBBI', 'FIOCCO', 'STELLA', 'PANETTONE', 'BABBO', 'CAMINO',
@@ -64,8 +64,9 @@ let codici;
 if (process.argv.includes('--riusa-codici')) {
   const f = join(ROOT, 'PRIVATO', 'codici.txt');
   if (!existsSync(f)) throw new Error('PRIVATO/codici.txt non trovato: impossibile riusare i codici');
-  codici = Object.fromEntries(readFileSync(f, 'utf8').split('\n').slice(2).filter(Boolean).map((l) => [l.slice(0, 16).trim(), l.slice(16).trim()]));
-  for (const p of PARTECIPANTI) if (!codici[p]) throw new Error('codice mancante per ' + p);
+  const letti = Object.fromEntries(readFileSync(f, 'utf8').split('\n').slice(2).filter(Boolean).map((l) => [l.slice(0, 16).trim(), l.slice(16).trim()]));
+  for (const p of PARTECIPANTI) if (!letti[p]) throw new Error('codice mancante per ' + p);
+  codici = Object.fromEntries(PARTECIPANTI.map((p) => [p, letti[p]])); // chi non partecipa più viene ignorato
 } else {
   const scelte = shuffle([...PAROLE]).slice(0, n);
   codici = Object.fromEntries(PARTECIPANTI.map((p, i) => [p, scelte[i]]));
